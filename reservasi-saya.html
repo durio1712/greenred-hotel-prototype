@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservasi Saya — GreenRed Hotel Syariah Jombang</title>
+  <link rel="icon" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="reservasi-saya">
+  <div id="site-header"></div>
+
+  <main class="section--soft" style="padding:48px 0 0">
+    <div class="container">
+
+      <!-- BELUM LOGIN -->
+      <div class="locked-state" id="memberLocked" hidden>
+        <div class="locked-state__icon"><i data-icon="lock"></i></div>
+        <h1 class="h2">Masuk untuk melihat reservasi Anda</h1>
+        <p class="lead mt-16">Riwayat reservasi, status pemesanan, dan Loyalty Card hanya bisa diakses setelah Anda masuk atau mendaftar akun.</p>
+        <div class="btn-row">
+          <button class="btn btn--primary" data-auth-open="signin">Masuk</button>
+          <button class="btn btn--outline" data-auth-open="signup">Daftar Akun Baru</button>
+        </div>
+      </div>
+
+      <!-- SUDAH LOGIN -->
+      <div id="memberArea" hidden>
+        <div class="member-head">
+          <div class="member-head__user">
+            <span class="avatar" data-m="initials"></span>
+            <div>
+              <p class="text-muted" style="font-size:14px">Assalamu'alaikum,</p>
+              <h1 class="h2" data-m="name"></h1>
+              <p class="text-muted" style="font-size:14px" data-m="meta"></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="admin.html" class="btn btn--dark" data-m="admin" hidden><i data-icon="layout"></i> Panel Admin</a>
+            <a href="reservasi.html" class="btn btn--primary">Reservasi Baru</a>
+            <button class="btn btn--outline" data-logout><i data-icon="logout"></i> Keluar</button>
+          </div>
+        </div>
+
+        <div class="dash mt-32" style="padding-bottom:24px">
+          <!-- LEFT: LOYALTY -->
+          <div id="loyalty">
+            <div class="loyalty-card">
+              <div class="loyalty-card__top">
+                <img src="assets/img/logo-icon.png" alt="GreenRed">
+                <span class="loyalty-card__tier" data-m="tierCard"></span>
+              </div>
+              <div class="loyalty-card__num" data-m="cardNo"></div>
+              <div class="loyalty-card__bottom">
+                <div><small>Pemegang Kartu</small><strong data-m="cardName"></strong></div>
+                <div style="text-align:right"><small>Poin</small><strong data-m="points"></strong></div>
+              </div>
+            </div>
+
+            <div class="panel mt-24">
+              <div class="panel__title"><h3>Progres Tier</h3><span class="badge badge--warn" data-m="tier"></span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px"><span><b data-m="points2"></b> poin</span><span class="text-muted" data-m="nextTier"></span></div>
+              <div class="progress"><span data-m="progress"></span></div>
+              <p class="text-muted mt-8" style="font-size:13px" data-m="progressText"></p>
+            </div>
+
+            <div class="panel">
+              <div class="panel__title"><h3>Benefit Member</h3></div>
+              <ul class="benefits" id="benefits"></ul>
+            </div>
+          </div>
+
+          <!-- RIGHT: HISTORY -->
+          <div>
+            <div class="kpis">
+              <div class="kpi"><small>Total menginap</small><strong data-m="kpiStay"></strong></div>
+              <div class="kpi"><small>Reservasi aktif</small><strong data-m="kpiActive"></strong></div>
+              <div class="kpi"><small>Voucher tersedia</small><strong data-m="kpiVoucher"></strong></div>
+            </div>
+
+            <div class="panel mt-24">
+              <div class="panel__title">
+                <h3>Riwayat Reservasi</h3>
+                <div class="tabs" data-tabs="history">
+                  <button class="tab is-active" data-target="upcoming">Mendatang</button>
+                  <button class="tab" data-target="done">Selesai</button>
+                  <button class="tab" data-target="cancel">Dibatalkan</button>
+                </div>
+              </div>
+              <div class="tab-panel is-active" data-tab-panel="history" data-panel="upcoming" id="list-upcoming"></div>
+              <div class="tab-panel" data-tab-panel="history" data-panel="done" id="list-done"></div>
+              <div class="tab-panel" data-tab-panel="history" data-panel="cancel" id="list-cancel"></div>
+            </div>
+
+            <div class="grid grid-2 mt-24">
+              <div class="panel" style="margin:0">
+                <div class="panel__title"><h3>Riwayat Poin</h3></div>
+                <ul class="timeline" id="pointsLog"></ul>
+              </div>
+              <div class="panel" style="margin:0">
+                <div class="panel__title"><h3>Voucher Saya</h3></div>
+                <div id="myVouchers"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const DEMO_POINTS = [["+525 poin · Deluxe Room", "12 Nov 2026"], ["+180 poin · Omah Kebon", "12 Nov 2026"], ["−500 poin · Tukar voucher Rp 50.000", "2 Okt 2026"], ["+750 poin · Family Room", "18 Agu 2026"]];
+    const TIERS = [
+      { name: "Silver", min: 0, next: 1000 },
+      { name: "Gold", min: 1000, next: 5000 },
+      { name: "Platinum", min: 5000, next: null },
+    ];
+    const BENEFITS = [
+      ["ticket", "Diskon 5% kamar setiap reservasi", "Silver"],
+      ["gift", "Welcome drink &amp; snack", "Silver"],
+      ["utensils", "Diskon 15% di Omah Kebon", "Gold"],
+      ["clock", "Late check-out hingga 14.00", "Gold"],
+      ["crown", "Upgrade kamar gratis", "Platinum"],
+      ["star", "1 malam gratis per tahun", "Platinum"],
+    ];
+    const rank = (t) => TIERS.findIndex((x) => x.name === t);
+
+    function renderMember() {
+      const user = Auth.current();
+      document.getElementById("memberLocked").hidden = !!user;
+      document.getElementById("memberArea").hidden = !user;
+      if (!user) {
+        openAuth("signin", { reason: "Masuk atau daftar dulu untuk mengakses <b>Reservasi Saya</b>." });
+        return;
+      }
+      const set = (k, v) => document.querySelectorAll(`[data-m="${k}"]`).forEach((el) => (el.textContent = v));
+      const since = new Date(user.createdAt).toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+
+      // Tier & poin
+      const pts = user.points || 0;
+      const tier = [...TIERS].reverse().find((t) => pts >= t.min);
+      const pct = tier.next ? Math.round(((pts - tier.min) / (tier.next - tier.min)) * 100) : 100;
+      const nextName = TIERS[rank(tier.name) + 1]?.name;
+      const seed = [...user.email].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 100000000, 7);
+
+      set("initials", initials(user.name));
+      set("name", user.name);
+      set("meta", `Member sejak ${since} · ${user.email}${user.provider === "google" ? " · via Google" : ""}`);
+      document.querySelector('[data-m="admin"]').hidden = user.role !== "admin";
+      set("tierCard", `${tier.name.toUpperCase()} MEMBER`);
+      set("tier", tier.name);
+      set("cardNo", `GRH ${new Date(user.createdAt).getFullYear()} ${String(seed).padStart(8, "0").replace(/(\d{4})(\d{4})/, "$1 $2")}`);
+      set("cardName", user.name.toUpperCase());
+      set("points", pts.toLocaleString("id-ID"));
+      set("points2", pts.toLocaleString("id-ID"));
+      set("nextTier", nextName ? `${tier.next.toLocaleString("id-ID")} poin → ${nextName}` : "Tier tertinggi");
+      document.querySelector('[data-m="progress"]').style.width = pct + "%";
+      set("progressText", nextName
+        ? `Kumpulkan ${(tier.next - pts).toLocaleString("id-ID")} poin lagi untuk naik ke ${nextName}. 1 poin setiap Rp 1.000 transaksi.`
+        : "Selamat! Anda berada di tier tertinggi.");
+      document.getElementById("benefits").innerHTML = BENEFITS.map(([ic, txt, t]) => {
+        const locked = rank(t) > rank(tier.name);
+        return `<li class="${locked ? "locked" : ""}"><span>${icon(ic)}</span>${txt}${locked ? ` (${t})` : ""}</li>`;
+      }).join("");
+
+      // Reservasi milik user ini (data yang sama dengan Panel Admin)
+      const all = getReservations().filter((r) => r.userEmail === user.email)
+        .sort((x, y) => y.checkin.localeCompare(x.checkin));
+      const wa = (label, text) => `<a class="link-arrow" style="font-size:14px" target="_blank" rel="noopener" href="${waLink(text)}">${label}</a>`;
+      const ref = (r) => `${r.code} (${r.room}, ${fmtDate(r.checkin)} – ${fmtDate(r.checkout)})`;
+      const actionOf = (r) => {
+        switch (r.status) {
+          case "pending": return wa("Tanyakan ketersediaan", `Assalamu'alaikum, saya ingin menanyakan status reservasi ${ref(r)}.`);
+          case "awaiting_payment": return wa("Kirim bukti bayar", `Assalamu'alaikum, berikut bukti pembayaran untuk reservasi ${ref(r)} sebesar ${rupiah(r.total)}.`);
+          case "paid": return wa("Reschedule / batal", `Assalamu'alaikum, saya ingin mengajukan reschedule / pembatalan untuk reservasi ${ref(r)}.`);
+          case "checked_in": return wa("Hubungi resepsionis", `Assalamu'alaikum, saya tamu reservasi ${r.code} yang sedang menginap.`);
+          case "refund_pending": return wa("Tanya status refund", `Assalamu'alaikum, saya ingin menanyakan status refund reservasi ${r.code} sebesar ${rupiah(r.refund?.amount || 0)}.`);
+          case "done": return `<a class="link-arrow" style="font-size:14px" href="reservasi.html?type=${r.roomId}">Pesan lagi</a>`;
+          default: return "";
+        }
+      };
+      const info = (r) => ({
+        pending: "Tim kami sedang mengecek ketersediaan kamar & akan menghubungi Anda via WhatsApp.",
+        awaiting_payment: `Silakan transfer ${rupiah(r.total)} ke ${CONFIG.bank}, lalu kirim bukti via WhatsApp.`,
+        paid: `Pembayaran ${rupiah(r.payment?.amount || r.total)} telah diterima. Sampai jumpa!`,
+        refund_pending: `Refund ${rupiah(r.refund?.amount || 0)} sedang diproses (3–7 hari kerja).`,
+        refunded: `Refund ${rupiah(r.refund?.amount || 0)} telah ditransfer${r.refund?.date ? ` pada ${fmtDate(r.refund.date)}` : ""}.`,
+        cancelled: r.cancel?.reason ? `Alasan: ${r.cancel.reason}.` : "",
+      }[r.status] || "");
+      const item = (r) => {
+        const st = RES_STATUS[r.status];
+        const note = info(r);
+        return `
+        <div class="res-item">
+          <img src="${r.img}" alt="${r.room}">
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h4>${r.room}</h4><span class="badge ${st.cls}">${st.label}</span>${r.reschedules?.length ? `<span class="badge badge--info">Dijadwalkan ulang</span>` : ""}</div>
+            <p>${fmtDate(r.checkin)} – ${fmtDate(r.checkout)} · ${r.nights} malam · ${guestLabel(r.guests)}</p>
+            <p>Kode: <b>${r.code}</b> · via WhatsApp</p>
+            ${note ? `<p style="color:var(--green-700)">${note}</p>` : ""}
+          </div>
+          <div class="res-item__right"><strong>${rupiah(r.total)}</strong>${actionOf(r)}</div>
+        </div>`;
+      };
+      const fill = (id, list, emptyText) => {
+        document.getElementById(id).innerHTML = list.length ? list.map(item).join("")
+          : `<div class="empty">${emptyText}<div class="mt-16"><a href="reservasi.html" class="btn btn--primary btn--sm">Cari Kamar</a></div></div>`;
+      };
+      const by = (g) => all.filter((r) => RES_STATUS[r.status].group === g);
+      const upcoming = by("upcoming").sort((x, y) => x.checkin.localeCompare(y.checkin));
+      const done = by("done");
+      fill("list-upcoming", upcoming, "Belum ada reservasi mendatang.");
+      fill("list-done", done, "Belum ada riwayat menginap.");
+      fill("list-cancel", by("cancel"), "Tidak ada reservasi yang dibatalkan.");
+      set("kpiStay", done.reduce((s, r) => s + r.nights, 0) + " malam");
+      set("kpiActive", upcoming.length);
+
+      // Poin & voucher
+      const log = user.demo ? DEMO_POINTS : [["+0 poin · Akun dibuat", new Date(user.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })]];
+      document.getElementById("pointsLog").innerHTML = log.map(([t, d]) => `<li>${t}<span>${d}</span></li>`).join("");
+      const vouchers = user.demo ? ["MEMBER10", "BDAYFREE1N", "OMAHKEBON15"] : ["HALOGREENRED"];
+      set("kpiVoucher", vouchers.length);
+      document.getElementById("myVouchers").innerHTML = vouchers.map((v, i) =>
+        `<div class="voucher__code"${i === 0 ? ' style="margin:0"' : ""}><code>${v}</code><button class="btn btn--primary btn--sm" data-copy="${v}">Salin</button></div>`).join("");
+    }
+
+    document.addEventListener("layout:ready", renderMember);
+    document.addEventListener("auth:change", () => { if (document.readyState !== "loading") renderMember(); });
+  </script>
+</body>
+</html>

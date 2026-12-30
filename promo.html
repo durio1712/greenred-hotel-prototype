@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promo &amp; Voucher — GreenRed Hotel Syariah Jombang</title>
+  <link rel="icon" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="promo">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero hero--page">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-card__media" style="background-image:url('assets/img/hotel-facade.jpg');background-position:center 30%"></div>
+          <div class="hero-card__content">
+            <nav class="breadcrumb"><a href="index.html">Beranda</a> / <span>Promo &amp; Voucher</span></nav>
+            <h1 class="h1 mt-16">Promo &amp; Voucher</h1>
+            <p>Penawaran spesial untuk menginap, bersantap, dan mengadakan acara di GreenRed Hotel. Lorem ipsum dolor sit amet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHT -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="promo-highlight reveal">
+          <div class="promo-highlight__body">
+            <span class="badge badge--red" style="align-self:start">Flash Sale</span>
+            <h2 class="h1 mt-16">Akhir Tahun Hemat 40%</h2>
+            <p class="mt-16" style="opacity:.8">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Berlaku untuk semua tipe kamar, menginap s/d 31 Januari.</p>
+            <div class="countdown" id="countdown">
+              <div><strong data-d>00</strong><span>Hari</span></div>
+              <div><strong data-h>00</strong><span>Jam</span></div>
+              <div><strong data-m>00</strong><span>Menit</span></div>
+              <div><strong data-s>00</strong><span>Detik</span></div>
+            </div>
+            <div class="hero-card__cta"><a href="reservasi.html" class="btn btn--primary btn--lg">Pesan Sekarang</a><button class="btn btn--ghost-light btn--lg" data-copy="AKHIRTAHUN40"><i data-icon="copy"></i> AKHIRTAHUN40</button></div>
+          </div>
+          <img src="assets/img/hotel-facade.jpg" alt="GreenRed Hotel Syariah Jombang" style="object-position:center 25%">
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO LIST -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div><span class="eyebrow">Promo Aktif</span><h2 class="h2">Pilih promo favorit Anda</h2></div>
+          <div class="chips" data-filter-group="promo">
+            <button class="chip is-active" data-filter="all">Semua</button>
+            <button class="chip" data-filter="kamar">Kamar</button>
+            <button class="chip" data-filter="resto">Resto</button>
+            <button class="chip" data-filter="event">Event</button>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <article class="card promo-card reveal" data-filter-item="promo" data-cat="kamar">
+            <div class="card__media" style="aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=70" alt=""><span class="badge badge--white">Kamar</span></div>
+            <div class="card__body"><div class="card__title">Staycation Keluarga</div><p class="card__text">Lorem ipsum dolor sit amet, gratis sarapan 4 orang &amp; late check-out.</p>
+              <div class="promo-meta"><span class="text-muted" style="font-size:13px">s/d 31 Jan</span><a href="reservasi.html?type=family" class="link-arrow">Pakai <i data-icon="arrow"></i></a></div></div>
+          </article>
+          <article class="card promo-card reveal" data-filter-item="promo" data-cat="kamar">
+            <div class="card__media" style="aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=70" alt=""><span class="badge badge--white">Kamar</span></div>
+            <div class="card__body"><div class="card__title">Long Stay 3 Malam, Bayar 2</div><p class="card__text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <div class="promo-meta"><span class="text-muted" style="font-size:13px">s/d 28 Feb</span><a href="reservasi.html" class="link-arrow">Pakai <i data-icon="arrow"></i></a></div></div>
+          </article>
+          <article class="card promo-card reveal" data-filter-item="promo" data-cat="resto">
+            <div class="card__media" style="aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=70" alt=""><span class="badge badge--white">Resto</span></div>
+            <div class="card__body"><div class="card__title">Makan Ber-4 Lebih Hemat</div><p class="card__text">Ut enim ad minim veniam, diskon 20% di Omah Kebon setiap akhir pekan.</p>
+              <div class="promo-meta"><span class="text-muted" style="font-size:13px">Setiap Sabtu–Minggu</span><a href="omah-kebon.html" class="link-arrow">Lihat <i data-icon="arrow"></i></a></div></div>
+          </article>
+          <article class="card promo-card reveal" data-filter-item="promo" data-cat="event">
+            <div class="card__media" style="aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=70" alt=""><span class="badge badge--white">Event</span></div>
+            <div class="card__body"><div class="card__title">Paket Meeting Awal Tahun</div><p class="card__text">Duis aute irure dolor, free 1 kamar untuk setiap 30 pax peserta.</p>
+              <div class="promo-meta"><span class="text-muted" style="font-size:13px">s/d 31 Mar</span><a href="meeting-event.html" class="link-arrow">Lihat <i data-icon="arrow"></i></a></div></div>
+          </article>
+          <article class="card promo-card reveal" data-filter-item="promo" data-cat="resto event">
+            <div class="card__media" style="aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt=""><span class="badge badge--white">Resto · Event</span></div>
+            <div class="card__body"><div class="card__title">Paket Bukber Ramadhan</div><p class="card__text">Excepteur sint occaecat cupidatat non proident, mulai Rp 55.000/pax.</p>
+              <div class="promo-meta"><span class="text-muted" style="font-size:13px">Segera hadir</span><span class="badge badge--gray">Coming soon</span></div></div>
+          </article>
+          <article class="card promo-card reveal" data-filter-item="promo" data-cat="kamar">
+            <div class="card__media" style="aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=70" alt=""><span class="badge badge--white">Kamar</span></div>
+            <div class="card__body"><div class="card__title">Member Exclusive</div><p class="card__text">Lorem ipsum, ekstra diskon 10% khusus pemegang Loyalty Card.</p>
+              <div class="promo-meta"><span class="text-muted" style="font-size:13px">Sepanjang tahun</span><a href="reservasi-saya.html" class="link-arrow">Cek kartu <i data-icon="arrow"></i></a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOUCHERS -->
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Voucher</span>
+          <h2 class="h2">Klaim voucher Anda</h2>
+          <p class="lead">Salin kode dan sertakan saat reservasi via WhatsApp.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="voucher reveal"><div class="voucher__left"><strong>15%</strong><span>OFF</span></div><div class="voucher__body"><h4>Diskon Kamar Weekday</h4><p>Min. menginap 2 malam, Senin–Kamis.</p><div class="voucher__code"><code>WEEKDAY15</code><button class="btn btn--primary btn--sm" data-copy="WEEKDAY15">Salin</button></div></div></div>
+          <div class="voucher reveal"><div class="voucher__left"><strong>50K</strong><span>POTONGAN</span></div><div class="voucher__body"><h4>Tamu Baru</h4><p>Untuk reservasi pertama langsung via website.</p><div class="voucher__code"><code>HALOGREENRED</code><button class="btn btn--primary btn--sm" data-copy="HALOGREENRED">Salin</button></div></div></div>
+          <div class="voucher reveal"><div class="voucher__left"><strong>20%</strong><span>OFF</span></div><div class="voucher__body"><h4>Omah Kebon Dine-in</h4><p>Min. transaksi Rp 150.000.</p><div class="voucher__code"><code>OMAHKEBON20</code><button class="btn btn--primary btn--sm" data-copy="OMAHKEBON20">Salin</button></div></div></div>
+          <div class="voucher reveal"><div class="voucher__left" style="background:var(--red)"><strong>FREE</strong><span>SARAPAN</span></div><div class="voucher__body"><h4>Gratis Sarapan</h4><p>Untuk tipe Standard &amp; Superior.</p><div class="voucher__code"><code>SARAPANBERKAH</code><button class="btn btn--primary btn--sm" data-copy="SARAPANBERKAH">Salin</button></div></div></div>
+        </div>
+        <p class="text-muted text-center mt-32" style="font-size:14px">* Syarat &amp; ketentuan berlaku. Voucher tidak dapat digabung dengan promo lain. Lorem ipsum dolor sit amet.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("layout:ready", () => {
+      // Countdown ke akhir bulan berjalan (placeholder)
+      const now = new Date();
+      const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const el = document.getElementById("countdown");
+      const pad = (n) => String(n).padStart(2, "0");
+      const tick = () => {
+        let s = Math.max(0, Math.floor((end - new Date()) / 1000));
+        el.querySelector("[data-d]").textContent = pad(Math.floor(s / 86400)); s %= 86400;
+        el.querySelector("[data-h]").textContent = pad(Math.floor(s / 3600)); s %= 3600;
+        el.querySelector("[data-m]").textContent = pad(Math.floor(s / 60));
+        el.querySelector("[data-s]").textContent = pad(s % 60);
+      };
+      tick(); setInterval(tick, 1000);
+    });
+  </script>
+</body>
+</html>

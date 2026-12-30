@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservasi Kamar — GreenRed Hotel Syariah Jombang</title>
+  <link rel="icon" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="reservasi">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero hero--page">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-card__media" style="background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=70')"></div>
+          <div class="hero-card__content">
+            <nav class="breadcrumb"><a href="index.html">Beranda</a> / <span>Hotel</span></nav>
+            <h1 class="h1 mt-16">Katalog Kamar</h1>
+            <p>Pilih kamar, isi detail menginap, lalu kirim permintaan reservasi langsung ke WhatsApp kami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Cara pesan -->
+        <div class="book-flow">
+          <div class="book-flow__head">
+            <span class="eyebrow">Cara Pesan</span>
+            <h2 class="h3">Pesan kamar cukup 3 langkah</h2>
+            <p>Tanpa ribet dan tanpa kartu kredit. Pembayaran &amp; konfirmasi langsung dengan tim kami via WhatsApp.</p>
+          </div>
+          <ol class="book-steps">
+            <li class="book-step">
+              <div class="book-step__icon"><i data-icon="bed"></i><b>1</b></div>
+              <h3>Pilih Kamar</h3>
+              <p>Bandingkan foto, fasilitas, dan harga tiap tipe kamar.</p>
+              <span class="book-step__tag"><i data-icon="eye"></i>Lihat detail &amp; foto</span>
+            </li>
+            <li class="book-step">
+              <div class="book-step__icon"><i data-icon="calendar"></i><b>2</b></div>
+              <h3>Isi Detail Menginap</h3>
+              <p>Tentukan tanggal, jumlah kamar, dan data pemesan.</p>
+              <span class="book-step__tag"><i data-icon="check"></i>Sisa kamar langsung terlihat</span>
+            </li>
+            <li class="book-step book-step--wa">
+              <div class="book-step__icon"><i data-icon="whatsapp"></i><b>3</b></div>
+              <h3>Kirim &amp; Konfirmasi</h3>
+              <p>Pesanan terkirim ke WhatsApp, tim reservasi segera mengonfirmasi.</p>
+              <span class="book-step__tag"><i data-icon="clock"></i>Respon cepat 24 jam</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="stay-bar">
+          <div class="stay-bar__label"><i data-icon="calendar"></i><span><b>Cek ketersediaan</b><small>Pilih tanggal, jumlah kamar &amp; tamu untuk melihat kamar yang sesuai</small></span></div>
+          <div class="stay-bar__dates">
+            <div class="input-group"><label for="c-in">Check-in</label><input class="input" id="c-in" type="date" data-range-end="c-out"></div>
+            <div class="input-group"><label for="c-out">Check-out</label><input class="input" id="c-out" type="date"></div>
+            <div class="input-group"><label for="c-rooms">Kamar</label><select class="select" id="c-rooms"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+            <div class="input-group"><label for="c-guests">Tamu</label><select class="select" id="c-guests"><option>1 Tamu</option><option selected>2 Tamu</option><option>3 Tamu</option><option>4 Tamu</option><option>5 Tamu</option><option>6 Tamu</option><option>7 Tamu</option><option>8 Tamu</option><option>9 Tamu</option><option>10 Tamu</option><option>Lebih dari 10 Tamu</option></select></div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="chips" data-filter-group="rooms" id="roomChips"></div>
+          <div class="field-control" style="min-width:220px">
+            <select id="sort" aria-label="Urutkan">
+              <option value="default">Urutkan: Rekomendasi</option>
+              <option value="low">Harga terendah</option>
+              <option value="high">Harga tertinggi</option>
+            </select>
+            <i data-icon="chevron"></i>
+          </div>
+        </div>
+
+        <div class="room-list" id="roomList"></div>
+
+        <p class="text-muted mt-24" style="font-size:14px">* Harga placeholder, belum termasuk pajak &amp; layanan. Harga dapat berubah sewaktu-waktu sesuai ketersediaan.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-band">
+        <div>
+          <h2 class="h2">Butuh bantuan memilih kamar?</h2>
+          <p>Tim reservasi kami siap membantu 24 jam untuk pemesanan grup, rombongan ziarah, maupun kebutuhan khusus.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--white btn--lg" id="ctaWa" target="_blank" rel="noopener"><i data-icon="whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal__backdrop"></div>
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" aria-label="Tutup"><i data-icon="close"></i></button>
+      <h3 class="h3" id="bookingTitle">Form Reservasi</h3>
+      <p class="text-muted" style="font-size:14px">Permintaan akan dikirim ke WhatsApp tim reservasi untuk dikonfirmasi.</p>
+      <div class="modal__summary">
+        <img data-room-img alt="">
+        <div><strong data-room-name>Room</strong><div class="text-muted" style="font-size:14px" data-room-price></div></div>
+      </div>
+      <div class="avail-banner" data-avail role="status" aria-live="polite"></div>
+      <form novalidate>
+        <div class="form-grid">
+          <div class="input-group full"><label for="b-name">Nama lengkap *</label><input class="input" id="b-name" name="name" required placeholder="Nama sesuai identitas"></div>
+          <div class="input-group full"><label for="b-phone">No. WhatsApp *</label><input class="input" id="b-phone" name="phone" type="tel" required placeholder="08xxxxxxxxxx"></div>
+          <div class="input-group"><label for="b-in">Check-in *</label><input class="input" id="b-in" name="checkin" type="date" required data-range-end="b-out"></div>
+          <div class="input-group"><label for="b-out">Check-out *</label><input class="input" id="b-out" name="checkout" type="date" required></div>
+          <div class="input-group"><label for="b-rooms">Jumlah kamar</label><select class="select" id="b-rooms" name="rooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div class="input-group"><label for="b-guests">Jumlah tamu</label>
+            <select class="select" id="b-guests" name="guests"><option>1 Tamu</option><option selected>2 Tamu</option><option>3 Tamu</option><option>4 Tamu</option><option>5 Tamu</option><option>6 Tamu</option><option>7 Tamu</option><option>8 Tamu</option><option>9 Tamu</option><option>10 Tamu</option><option>Lebih dari 10 Tamu</option></select></div>
+          <div class="guest-note full" data-guest-note role="alert" hidden></div>
+          <div class="input-group full"><label for="b-note">Catatan / permintaan khusus</label><textarea class="textarea" id="b-note" name="note" placeholder="Contoh: kamar non-smoking, extra bed, datang malam hari"></textarea></div>
+        </div>
+        <div class="total-row"><div><div class="text-muted" style="font-size:14px">Estimasi total</div><span class="text-muted" style="font-size:13px" data-nights></span></div><strong data-total>Rp 0</strong></div>
+        <button type="button" class="btn btn--wa btn--lg btn--block mt-24" data-send="whatsapp"><i data-icon="whatsapp"></i> Kirim Reservasi via WhatsApp</button>
+        <p class="text-muted text-center mt-8" style="font-size:13px">Anda akan diarahkan ke WhatsApp dengan pesan reservasi yang sudah terisi.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("layout:ready", () => {
+      const list = document.getElementById("roomList");
+      // Filter tipe kamar dari data Kamar & Harga (admin)
+      document.getElementById("roomChips").innerHTML = `<button class="chip is-active" data-filter="all">Semua</button>` +
+        siteRooms().map((r) => `<button class="chip" data-filter="${r.type}">${r.name.replace(/ Room$/, "")}</button>`).join("");
+      // Tanggal cek ketersediaan (default: dari pencarian Beranda, atau besok 1 malam)
+      const qs = new URLSearchParams(location.search), cIn = document.getElementById("c-in"), cOut = document.getElementById("c-out");
+      cIn.value = qs.get("checkin") || toISO(dayAdd(today0(), 1));
+      cOut.value = qs.get("checkout") && qs.get("checkout") > cIn.value ? qs.get("checkout") : toISO(dayAdd(parseISO(cIn.value), 1));
+      cIn._dp?.update();
+      const cRooms = document.getElementById("c-rooms"), cGuests = document.getElementById("c-guests");
+      if (qs.get("rooms")) cRooms.value = qs.get("rooms");
+      if (qs.get("guests")) cGuests.value = guestLabel(qs.get("guests"));
+      let current = siteRooms();
+      const render = (rooms) => {
+        current = rooms;
+        const span = `${fmtDate(cIn.value)} – ${fmtDate(cOut.value)}`;
+        const want = +cRooms.value || 1;
+        list.innerHTML = rooms.map((r) => {
+          const a = roomAvail(r.id, cIn.value, cOut.value), gc = guestCheck(r, cGuests.value, want);
+          const short = a.free > 0 && a.free < want; // sisa ada, tapi kurang dari jumlah kamar yang dicari
+          return `
+          <article class="card room-card" data-filter-item="rooms" data-cat="${r.type}">
+            <div class="card__media" data-room-detail="${r.id}" title="Lihat detail & foto kamar"><img src="${r.img}" alt="${r.name}" loading="lazy">${r.tag ? `<span class="badge badge--white">${r.tag}</span>` : ""}${r.gallery.length > 1 ? `<span class="media-count">${r.gallery.length} foto</span>` : ""}</div>
+            <div class="card__body">
+              <div class="room-card__top">
+                <div>
+                  <h2 class="card__title" style="font-size:24px">${r.name}</h2>
+                  <div class="room-meta"><span><i data-icon="ruler"></i>${r.size} m²</span><span><i data-icon="users"></i>Maks. ${r.guest} tamu</span><span><i data-icon="bed"></i>${r.bed}</span></div>
+                </div>
+                ${r.was > r.price ? `<span class="badge badge--red">Hemat ${Math.round((1 - r.price / r.was) * 100)}%</span>` : ""}
+              </div>
+              <p class="card__text mt-16">${r.desc}</p>
+              <div class="amenities">${r.amen.slice(0, 6).map((a) => `<span>${a}</span>`).join("")}${r.amen.length > 6 ? `<span>+${r.amen.length - 6} lainnya</span>` : ""}</div>
+              <div class="room-card__foot">
+                <div class="price"><small>Harga per malam</small>${r.was > r.price ? `<s>${rupiah(r.was)}</s>` : ""}<strong>${rupiah(r.price)}</strong>
+                  <span class="avail-pill ${short ? "is-full" : availCls(a)}" title="Ketersediaan ${span}"><i></i>${short ? `Hanya tersisa ${a.free} kamar` : availText(a)}</span>
+                  ${gc.over ? `<span class="cap-note">${icon("users")}Maks. ${r.guest} tamu/kamar — ${cGuests.value.toLowerCase()} butuh min. ${gc.need} kamar</span>` : ""}</div>
+                <div class="room-card__actions">
+                  <button class="btn btn--outline" type="button" data-room-detail="${r.id}">Lihat Detail</button>
+                  ${a.free >= want ? `<button class="btn btn--primary" type="button" data-book="${r.id}" data-in="${cIn.value}" data-out="${cOut.value}" data-rooms="${want}" data-guests="${cGuests.value}">Pesan Kamar <i data-icon="arrow"></i></button>`
+                    : `<button class="btn btn--primary" type="button" disabled title="${a.free ? `Hanya tersisa ${a.free} kamar` : "Penuh"} pada ${span}">${a.free ? "Kamar tidak cukup" : "Penuh"}</button>`}
+                </div>
+              </div>
+            </div>
+          </article>`; }).join("");
+        renderIcons(list);
+      };
+      render(siteRooms());
+      const reRender = () => { if (cOut.value <= cIn.value) { cOut.value = toISO(dayAdd(parseISO(cIn.value), 1)); cIn._dp?.update(); }
+        render(current); document.querySelector("[data-filter-group='rooms'] .chip.is-active")?.click(); };
+      [cIn, cOut, cRooms, cGuests].forEach((el) => el.addEventListener("change", reRender));
+      addEventListener("storage", (e) => { if ([STORE_KEY, MJOBS_KEY, "grh_rooms"].includes(e.key)) reRender(); });
+
+      document.getElementById("sort").addEventListener("change", (e) => {
+        const v = e.target.value;
+        const sorted = [...siteRooms()].sort((a, b) => v === "low" ? a.price - b.price : v === "high" ? b.price - a.price : 0);
+        render(sorted);
+        document.querySelector("[data-filter-group='rooms'] .chip.is-active").click();
+      });
+
+      // Prefill filter dari search bar beranda
+      const type = new URLSearchParams(location.search).get("type");
+      if (type && type !== "all") setTimeout(() => document.querySelector(`[data-filter='${type}']`)?.click());
+      // Dari detail kamar di Beranda: langsung buka form pesan kamar tersebut
+      const book = new URLSearchParams(location.search).get("book");
+      if (book) setTimeout(() => document.querySelector(`[data-book="${book}"]`)?.click(), 50);
+
+      document.getElementById("ctaWa").href = waLink("Assalamu'alaikum, saya butuh bantuan untuk reservasi kamar di GreenRed Hotel Syariah Jombang.");
+    });
+  </script>
+</body>
+</html>

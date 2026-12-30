@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — GreenRed Hotel Syariah Jombang</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body data-page="admin">
+
+  <!-- Bukan admin -->
+  <div class="locked-state" id="admDenied" hidden style="margin-top:12vh">
+    <div class="locked-state__icon" style="background:var(--red-50);color:var(--red)"><i data-icon="shield"></i></div>
+    <h1 class="h2">Akses ditolak</h1>
+    <p class="lead mt-16">Akun <b data-adm="email"></b> tidak memiliki akses ke Panel Admin. Silakan masuk dengan akun admin / master hotel.</p>
+    <div class="btn-row">
+      <button class="btn btn--primary" data-logout>Ganti Akun</button>
+      <a class="btn btn--outline" href="index.html">Kembali ke Website</a>
+    </div>
+  </div>
+
+  <div class="adm" id="admPanel" hidden>
+    <aside class="adm__side">
+      <img src="assets/img/logo.png" alt="GreenRed Hotel">
+      <a href="#dashboard" class="adm__nav" data-view="dashboard"><i data-icon="layout"></i> Dashboard</a>
+      <small>Operasional</small>
+      <a href="#reservasi" class="adm__nav" data-view="reservasi"><i data-icon="calendar"></i> Hotel Order <span class="count" data-adm="needAction"></span></a>
+      <a href="#kamar" class="adm__nav" data-view="kamar"><i data-icon="door"></i> Manajemen Kamar</a>
+      <a href="#kamar-harga" class="adm__nav" data-view="kamar-harga"><i data-icon="bed"></i> Kamar &amp; Harga</a>
+      <a href="#" class="adm__nav"><i data-icon="briefcase"></i> Meeting &amp; Event <span class="soon">Soon</span></a>
+      <a href="#" class="adm__nav"><i data-icon="utensils"></i> Omah Kebon <span class="soon">Soon</span></a>
+      <small>Website</small>
+      <a href="#website" class="adm__nav" data-view="website"><i data-icon="pen"></i> Tampilan Website</a>
+      <small>Marketing</small>
+      <a href="#" class="adm__nav"><i data-icon="ticket"></i> Promo &amp; Voucher <span class="soon">Soon</span></a>
+      <a href="#" class="adm__nav"><i data-icon="mail"></i> Blog <span class="soon">Soon</span></a>
+      <a href="#" class="adm__nav"><i data-icon="crown"></i> Member &amp; Loyalty <span class="soon">Soon</span></a>
+      <small>Sistem</small>
+      <a href="#" class="adm__nav"><i data-icon="users"></i> Pengguna &amp; Role <span class="soon">Soon</span></a>
+      <a href="#" class="adm__nav"><i data-icon="shield"></i> Pengaturan <span class="soon">Soon</span></a>
+
+      <div class="adm__side-foot">
+        <a href="index.html" class="adm__nav adm__site" target="_blank" rel="noopener"><i data-icon="globe"></i> Lihat Website <i data-icon="arrow" class="adm__site-arrow"></i></a>
+        <div class="adm__me"><span class="avatar" data-adm="initials"></span><div><strong data-adm="name"></strong><span data-adm="email"></span></div></div>
+        <button type="button" class="adm__logout" data-logout><i data-icon="logout"></i> Keluar</button>
+      </div>
+    </aside>
+
+    <div class="adm__main">
+      <nav class="adm__mnav" aria-label="Menu admin">
+        <a href="#dashboard" class="adm__nav" data-view="dashboard">Dashboard</a>
+        <a href="#reservasi" class="adm__nav" data-view="reservasi">Hotel Order</a>
+        <a href="#kamar" class="adm__nav" data-view="kamar">Manajemen Kamar</a>
+        <a href="#kamar-harga" class="adm__nav" data-view="kamar-harga">Kamar &amp; Harga</a>
+        <a href="#website" class="adm__nav" data-view="website">Tampilan Website</a>
+        <span class="adm__mnav-end">
+          <a href="index.html" class="adm__mnav-icon" target="_blank" rel="noopener" aria-label="Lihat Website"><i data-icon="globe"></i></a>
+          <button type="button" class="adm__mnav-icon is-red" data-logout aria-label="Keluar"><i data-icon="logout"></i></button>
+        </span>
+      </nav>
+
+      <!-- DASHBOARD -->
+      <section class="adm__body" data-view-panel="dashboard">
+        <div class="adm__head">
+          <div>
+            <h1 class="h2">Assalamu'alaikum, <span data-adm="first"></span> 👋</h1>
+            <p class="text-muted">Ringkasan reservasi. Semua komunikasi &amp; pembayaran dengan tamu dilakukan via WhatsApp.</p>
+          </div>
+          <a href="#reservasi" class="btn btn--primary" data-view="reservasi">Kelola Hotel Order</a>
+        </div>
+        <div class="adm-kpis" id="dashKpis"></div>
+        <div class="dash-stats" id="dashStats"></div>
+        <div class="dash-grid">
+          <div class="adm-card dash-a dash-a--todo">
+            <div class="adm-card__title"><h3>Perlu tindakan</h3><a href="#reservasi" class="link-arrow" data-view="reservasi" style="font-size:12px">Lihat semua <i data-icon="arrow"></i></a></div>
+            <div class="dash-todo-body"><div class="todo" id="dashTodo"></div>
+            <div class="dash-recent"><div class="dash-recent__head"><h4>Order terbaru</h4><a href="#reservasi" class="link-arrow" data-view="reservasi" style="font-size:11.5px">Hotel Order <i data-icon="arrow"></i></a></div><div id="dashRecent"></div></div></div>
+          </div>
+          <div class="adm-card dash-a dash-a--occ">
+            <div class="adm-card__title"><h3>Okupansi hari ini</h3><a href="#kamar" class="link-arrow" data-view="kamar" style="font-size:12px">Manajemen kamar <i data-icon="arrow"></i></a></div>
+            <div id="dashOcc"></div>
+          </div>
+          <div class="adm-card dash-a dash-a--moves">
+            <div class="adm-card__title"><h3>Tamu hari ini</h3><a href="#kamar" class="link-arrow" data-view="kamar" style="font-size:12px">Papan kamar <i data-icon="arrow"></i></a></div>
+            <div id="dashMoves"></div>
+          </div>
+          <div class="adm-card dash-a dash-a--rev">
+            <div class="adm-card__title"><div><h3>Pendapatan 6 bulan terakhir</h3><p class="card-sub">Pembayaran terkonfirmasi per bulan (berdasarkan tanggal bayar)</p></div></div>
+            <div id="dashRevenue"></div>
+          </div>
+          <div class="adm-card dash-a dash-a--types">
+            <div class="adm-card__title"><div><h3>Performa tipe kamar</h3><p class="card-sub">Order aktif &amp; selesai, semua waktu</p></div><a href="#kamar-harga" class="link-arrow" data-view="kamar-harga" style="font-size:12px;white-space:nowrap">Kelola <i data-icon="arrow"></i></a></div>
+            <div id="dashTypes"></div>
+          </div>
+          <div class="adm-card dash-a dash-a--fc">
+            <div class="adm-card__title"><div><h3>Okupansi 14 hari ke depan</h3><p class="card-sub">Kamar dipesan + perbaikan dari total kamar, per malam</p></div></div>
+            <div id="dashForecast"></div>
+          </div>
+          <div class="adm-card dash-a dash-a--maint">
+            <div class="adm-card__title"><h3>Perbaikan kamar</h3><a href="#kamar" class="link-arrow" data-view="kamar" style="font-size:12px">Manajemen kamar <i data-icon="arrow"></i></a></div>
+            <div id="dashMaint"></div>
+          </div>
+        </div>
+        <div class="adm-card mt-24 dash-flow">
+          <div class="adm-card__title"><h3>Alur status reservasi</h3></div>
+            <ol class="flow">
+              <li><b>1</b><div><strong>Menunggu Konfirmasi</strong><span>Permintaan masuk via WhatsApp. Cek ketersediaan kamar.</span></div></li>
+              <li><b>2</b><div><strong>Menunggu Pembayaran</strong><span>Kirim instruksi pembayaran ke tamu via WhatsApp.</span></div></li>
+              <li><b>3</b><div><strong>Pembayaran Terkonfirmasi</strong><span>Konfirmasi manual setelah bukti transfer diterima, lalu atur nomor kamar.</span></div></li>
+              <li><b>4</b><div><strong>Check In</strong><span>Nomor kamar diatur, tamu sudah check-in.</span></div></li>
+              <li><b>5</b><div><strong>Selesai</strong><span>Tamu sudah check-out, poin loyalty ditambahkan.</span></div></li>
+              <li><b style="background:var(--red-50);color:var(--red)">!</b><div><strong>Batal · Refund · Reschedule</strong><span>Bisa diproses sebelum tamu check-in.</span></div></li>
+            </ol>
+        </div>
+      </section>
+
+      <!-- RESERVASI -->
+      <section class="adm__body" data-view-panel="reservasi" hidden>
+        <div class="adm__head">
+          <div>
+            <h1 class="h2">Hotel Order</h1>
+            <p class="text-muted">Perbarui status secara manual setelah berkomunikasi &amp; menerima pembayaran dari tamu di WhatsApp.</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-new-res><i data-icon="calendar"></i> Tambah Order Manual</button>
+        </div>
+        <div class="adm-panel">
+          <div class="seg-tabs" id="statusChips" role="tablist" aria-label="Filter status"></div>
+          <div class="adm-toolbar">
+            <form class="adm-search" role="search" id="resSearchForm">
+              <input id="resSearch" type="search" placeholder="Cari kode, nama tamu, atau no. kamar" aria-label="Cari reservasi">
+              <button type="submit" aria-label="Cari"><i data-icon="search"></i></button>
+            </form>
+            <div class="adm-toolbar__right">
+              <button type="button" class="btn-filter" id="dateToggle" aria-expanded="false" aria-controls="dateFilters">
+                <i data-icon="calendar"></i><span>Filter tanggal</span><em class="btn-filter__dot" hidden></em>
+              </button>
+              <div class="field-control adm-sort">
+                <select id="resType" aria-label="Tipe kamar"><option value="all">Semua tipe kamar</option></select>
+                <i data-icon="chevron"></i>
+              </div>
+              <div class="field-control adm-sort">
+                <select id="resSort" aria-label="Urutkan">
+                  <option value="new">Terbaru masuk</option>
+                  <option value="checkin">Check-in terdekat</option>
+                  <option value="total">Total tertinggi</option>
+                </select>
+                <i data-icon="chevron"></i>
+              </div>
+            </div>
+          </div>
+          <div class="adm-filters" id="dateFilters" hidden>
+            <span class="adm-filters__label"><i data-icon="calendar"></i> Tanggal</span>
+            <div class="field-control adm-sort adm-sort--sm">
+              <select id="resDateBy" aria-label="Filter tanggal berdasarkan">
+                <option value="stay">Tanggal menginap</option>
+                <option value="created">Tanggal order masuk</option>
+              </select>
+              <i data-icon="chevron"></i>
+            </div>
+            <div class="date-range">
+              <input class="input" id="resFrom" type="date" data-range-end="resTo" data-min-offset="-1095" data-labels="Dari,Sampai" aria-label="Dari tanggal">
+              <span class="date-range__sep">–</span>
+              <input class="input" id="resTo" type="date" aria-label="Sampai tanggal">
+            </div>
+            <div class="date-presets" id="datePresets">
+              <button type="button" class="dp-chip" data-date-preset="today">Hari ini</button>
+              <button type="button" class="dp-chip" data-date-preset="7">7 hari ke depan</button>
+              <button type="button" class="dp-chip" data-date-preset="month">Bulan ini</button>
+            </div>
+            <button type="button" class="linkbtn adm-filters__reset" data-date-reset hidden>Reset tanggal</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead><tr><th>Tamu</th><th>Kamar</th><th>Menginap</th><th>Total</th><th>Status</th><th aria-label="Buka"></th></tr></thead>
+              <tbody id="resRows"></tbody>
+            </table>
+          </div>
+          <div class="adm-panel__foot" id="resFoot"></div>
+        </div>
+      </section>
+
+      <!-- KAMAR & HARGA -->
+      <section class="adm__body" data-view-panel="kamar-harga" hidden>
+        <div class="adm__head">
+          <div>
+            <h1 class="h2">Kamar &amp; Harga</h1>
+            <p class="text-muted">Kelola tipe kamar: harga, foto, fasilitas &amp; nomor kamar. Perubahan langsung tampil di website.</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-new-room><i data-icon="bed"></i> Tambah Tipe Kamar</button>
+        </div>
+        <div class="room-stats room-stats--4" id="rtStats"></div>
+        <div class="rt-grid" id="rtList"></div>
+      </section>
+
+      <!-- TAMPILAN WEBSITE -->
+      <section class="adm__body" data-view-panel="website" hidden>
+        <div class="adm__head">
+          <div>
+            <h1 class="h2">Tampilan Website</h1>
+            <p class="text-muted">Ubah teks &amp; gambar halaman website serta kelola partner. Tata letak &amp; desain tetap mengikuti template.</p>
+          </div>
+          <div class="view-switch" role="tablist" aria-label="Tampilan Website">
+            <button type="button" role="tab" class="is-active" aria-selected="true" data-cms-tab="editor"><i data-icon="pen"></i>Editor Halaman</button>
+            <button type="button" role="tab" aria-selected="false" data-cms-tab="partner"><i data-icon="handshake"></i>Partner <span class="vs-count" id="ptCount"></span></button>
+          </div>
+        </div>
+
+        <div class="cms-pane" data-cms-pane="editor">
+          <div class="cms-toolbar">
+            <div class="cms-toolbar__l">
+              <div class="field-control cms-page"><i data-icon="file"></i><select id="cmsPage" aria-label="Pilih halaman"></select><i data-icon="chevron"></i></div>
+              <div class="view-switch view-switch--sm" role="tablist" aria-label="Ukuran layar">
+                <button type="button" role="tab" class="is-active" aria-selected="true" data-cms-device="desktop"><i data-icon="monitor"></i>Desktop</button>
+                <button type="button" role="tab" aria-selected="false" data-cms-device="mobile"><i data-icon="mobile"></i>Mobile</button>
+              </div>
+              <span class="cms-status" id="cmsStatus"></span>
+            </div>
+            <div class="cms-toolbar__r">
+              <button type="button" class="btn btn--ghost-danger btn--sm" data-cms-reset title="Kembalikan semua teks &amp; gambar halaman ini ke template"><i data-icon="refresh"></i>Reset</button>
+              <button type="button" class="btn btn--outline btn--sm" data-cms-discard disabled>Buang</button>
+              <button type="button" class="btn btn--primary btn--sm" data-cms-save disabled><i data-icon="check"></i>Simpan &amp; terbitkan</button>
+            </div>
+          </div>
+          <p class="cms-hint"><i data-icon="pen"></i><span><b>Klik teks</b> untuk mengubah tulisan langsung di halaman · <b>arahkan ke gambar</b> lalu pilih <em>Ganti gambar</em> · Enter untuk selesai, Esc untuk batal. Data kamar &amp; harga diubah di menu <a href="#kamar-harga" data-view="kamar-harga">Kamar &amp; Harga</a>.</span></p>
+          <div class="cms-stage" id="cmsStage">
+            <div class="cms-frame" id="cmsFrameBox">
+              <div class="cms-frame__chrome"><span></span><span></span><span></span><em id="cmsUrl"></em><a id="cmsOpen" href="index.html" target="_blank" rel="noopener">Buka halaman <i data-icon="arrow"></i></a></div>
+              <div class="cms-frame__view">
+                <iframe id="cmsFrame" title="Editor halaman website"></iframe>
+                <div class="cms-frame__loading" id="cmsLoading"><span class="cms-spin"></span>Memuat halaman…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cms-pane" data-cms-pane="partner" hidden>
+          <div id="ptPane"></div>
+        </div>
+      </section>
+
+      <!-- MANAJEMEN KAMAR -->
+      <section class="adm__body" data-view-panel="kamar" hidden>
+        <div class="adm__head">
+          <div>
+            <h1 class="h2">Manajemen Kamar</h1>
+            <p class="text-muted">Pantau kamar terisi, dipesan &amp; tersedia. Klik kamar untuk menempatkan tamu atau menandai perbaikan.</p>
+            <div class="view-switch mt-16" role="tablist" aria-label="Tampilan">
+              <button type="button" role="tab" class="is-active" aria-selected="true" data-room-view="board"><i data-icon="layout"></i>Papan Kamar</button>
+              <button type="button" role="tab" aria-selected="false" data-room-view="cal"><i data-icon="calendar"></i>Kalender Penggunaan</button>
+            </div>
+          </div>
+          <div class="room-date">
+            <div class="input-group"><label for="roomDate" id="roomDateLabel">Tanggal</label><input class="input" id="roomDate" type="date" data-min-offset="-365"></div>
+            <div class="input-group"><label for="roomType">Tipe kamar</label>
+              <div class="field-control"><select id="roomType"><option value="all">Semua tipe</option></select><i data-icon="chevron"></i></div></div>
+          </div>
+        </div>
+        <div data-room-pane="board">
+          <div class="room-stats" id="roomStats"></div>
+          <div class="room-board" id="roomBoard"></div>
+        </div>
+        <div class="room-cal" id="roomCal" data-room-pane="cal" hidden></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Drawer detail / form reservasi -->
+  <div class="adm-drawer" id="resDrawer" aria-hidden="true">
+    <div class="adm-drawer__backdrop" data-drawer-close></div>
+    <aside class="adm-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="adm-drawer__head">
+        <div><h3 id="drawerTitle"></h3><p id="drawerSub"></p></div>
+        <button class="adm-drawer__close" type="button" data-drawer-close aria-label="Tutup"><i data-icon="close"></i></button>
+      </div>
+      <div class="adm-drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenRed Hotel Syariah Jombang — Beranda</title>
+  <meta name="description" content="GreenRed Hotel Syariah Jombang — hotel syariah nyaman di pusat Kota Jombang. Pesan kamar, meeting, dan catering Omah Kebon.">
+  <link rel="icon" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="beranda">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-card__media" style="background-image:url('assets/img/hotel-facade.jpg');background-position:center 30%"></div>
+          <div class="hero-card__content">
+            <span class="badge"><i data-icon="moon"></i> Hotel Syariah · Jombang</span>
+            <h1 class="h-display">Menginap Nyaman, Tenang &amp; Berkah</h1>
+            <p>Pesan langsung &amp; hemat hingga 25%. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          </div>
+
+          <form class="search-bar" action="reservasi.html" method="get">
+            <div class="field">
+              <label for="s-type">Tipe Kamar</label>
+              <div class="field-control">
+                <i data-icon="bed"></i>
+                <select id="s-type" name="type">
+                  <option value="all">Semua tipe kamar</option>
+                </select>
+                <i data-icon="chevron"></i>
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-in">Check-in / Check-out</label>
+              <div class="field-control">
+                <i data-icon="calendar"></i>
+                <input id="s-in" type="date" name="checkin" aria-label="Check-in" data-range-end="s-out">
+                <span class="text-muted">–</span>
+                <input id="s-out" type="date" name="checkout" aria-label="Check-out">
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-guest">Tamu &amp; Kamar</label>
+              <div class="field-control">
+                <i data-icon="users"></i>
+                <select id="s-guest" name="guests">
+                  <option>1 Tamu</option>
+                  <option selected>2 Tamu</option>
+                  <option>3 Tamu</option>
+                  <option>4 Tamu</option>
+                  <option>5 Tamu</option>
+                  <option>6 Tamu</option>
+                  <option>7 Tamu</option>
+                  <option>8 Tamu</option>
+                  <option>9 Tamu</option>
+                  <option>10 Tamu</option>
+                  <option>Lebih dari 10 Tamu</option>
+                </select>
+                <i data-icon="chevron"></i>
+              </div>
+            </div>
+            <button class="btn btn--primary" type="submit">Cek Ketersediaan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container split">
+        <div class="split-media reveal">
+          <img class="split-media__main" src="assets/img/hotel-facade-angle.jpg" alt="Gedung GreenRed Hotel Syariah Jombang">
+          <img class="split-media__float" src="assets/img/hotel-entrance.jpg" alt="Pintu masuk &amp; lobby GreenRed Hotel">
+          <div class="split-media__stat">
+            <div><strong>4.8</strong><span>Rating tamu</span></div>
+            <div class="quote__stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Tentang Kami</span>
+          <h2 class="h2 mt-16">GreenRed Hotel Syariah, rumah singgah Anda di Kota Santri</h2>
+          <p class="lead mt-24">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vel arcu sed nibh pharetra tincidunt. Praesent euismod, massa vitae congue vehicula, sapien lorem tempor arcu, ac luctus nibh dui at nisl.</p>
+          <ul class="checklist">
+            <li>Konsep syariah: lingkungan aman, nyaman, dan ramah keluarga</li>
+            <li>Lokasi strategis dekat pusat kota &amp; destinasi religi Jombang</li>
+            <li>Restoran Omah Kebon bersertifikat halal</li>
+            <li>Ruang meeting &amp; event untuk 20–300 orang</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><strong>60+</strong><span>Kamar</span></div>
+            <div class="stat"><strong>5</strong><span>Tipe kamar</span></div>
+            <div class="stat"><strong>4</strong><span>Ruang meeting</span></div>
+            <div class="stat"><strong>24/7</strong><span>Layanan</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITY -->
+    <section class="section section--soft" id="facility">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="eyebrow">Fasilitas</span>
+            <h2 class="h2">Semua yang Anda butuhkan untuk menginap tenang</h2>
+          </div>
+          <a href="reservasi.html" class="link-arrow">Lihat kamar <i data-icon="arrow"></i></a>
+        </div>
+        <div class="fac-bento">
+          <article class="fac-feature reveal">
+            <img src="assets/img/hotel-entrance.jpg" alt="Pintu masuk &amp; lobby GreenRed Hotel Syariah Jombang" loading="lazy">
+            <div class="fac-feature__body">
+              <span class="fac-feature__badge"><i data-icon="moon"></i>Hotel Syariah</span>
+              <h3>Nyaman untuk keluarga, tenang untuk ibadah</h3>
+              <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+              <div class="fac-feature__stats">
+                <div><b>8+</b><span>Fasilitas utama</span></div>
+                <div><b>24 jam</b><span>Layanan resepsionis</span></div>
+              </div>
+            </div>
+          </article>
+          <ul class="fac-list">
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="moon"></i></span><div><h3>Mushola &amp; Perlengkapan Sholat</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="utensils"></i></span><div><h3>Resto Omah Kebon</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="briefcase"></i></span><div><h3>Meeting Room</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="wifi"></i></span><div><h3>Wi-Fi Cepat</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="car"></i></span><div><h3>Parkir Luas</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="clock"></i></span><div><h3>Resepsionis 24 Jam</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="shirt"></i></span><div><h3>Laundry</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+            <li class="fac-item reveal"><span class="fac-item__icon"><i data-icon="shield"></i></span><div><h3>Keamanan CCTV</h3><p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOMS PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="eyebrow">Kamar Kami</span>
+            <h2 class="h2">Pilih kamar sesuai kebutuhan Anda</h2>
+          </div>
+          <a href="reservasi.html" class="btn btn--outline">Lihat semua kamar <i data-icon="arrow"></i></a>
+        </div>
+        <div class="grid grid-3" id="roomPreview"></div>
+      </div>
+    </section>
+
+    <!-- PARTNER -->
+    <section class="section section--tight section--soft" id="partner">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Our Partner</span>
+          <h2 class="h2">Dipercaya oleh mitra terbaik</h2>
+          <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+        </div>
+      </div>
+      <div class="marquee">
+        <div class="marquee__track" id="partnerTrack"><!-- diisi dari Panel Admin › Tampilan Website › Partner --></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATION -->
+    <section class="section" id="certification">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Sertifikasi Hotel</span>
+          <h2 class="h2">Standar layanan yang terjamin</h2>
+          <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sertifikat di bawah ini masih placeholder.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="cert reveal"><div class="cert__seal">HALAL</div><div><h3>Sertifikat Halal</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p><small>No. 0000000000000 · Berlaku s/d 20XX</small></div></div>
+          <div class="cert reveal"><div class="cert__seal">SYARIAH</div><div><h3>Sertifikasi Hotel Syariah</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p><small>No. 0000000000000 · Berlaku s/d 20XX</small></div></div>
+          <div class="cert reveal"><div class="cert__seal">CHSE</div><div><h3>Sertifikat CHSE</h3><p>Cleanliness, Health, Safety &amp; Environment. Lorem ipsum dolor sit amet.</p><small>No. 0000000000000 · Berlaku s/d 20XX</small></div></div>
+          <div class="cert reveal"><div class="cert__seal">USAHA<br>HOTEL</div><div><h3>Sertifikat Usaha Pariwisata</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p><small>No. 0000000000000 · Berlaku s/d 20XX</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section section--soft" id="location">
+      <div class="container">
+        <div class="location">
+          <div class="location__info reveal">
+            <span class="eyebrow">Lokasi</span>
+            <h2 class="h2">Strategis di pusat Kota Jombang</h2>
+            <div class="location__row"><i data-icon="pin"></i><div><strong>Alamat</strong><span data-config="address">Jl. Lorem Ipsum No. 00, Jombang, Jawa Timur 61400</span></div></div>
+            <div class="location__row"><i data-icon="phone"></i><div><strong>Telepon</strong><span>(0321) 000 0000</span></div></div>
+            <ul class="nearby">
+              <li><span>Alun-alun Jombang</span><b>± 1 km</b></li>
+              <li><span>Stasiun Jombang</span><b>± 2 km</b></li>
+              <li><span>Ponpes Tebuireng</span><b>± 8 km</b></li>
+              <li><span>Terminal Kepuhsari</span><b>± 4 km</b></li>
+            </ul>
+            <a class="btn btn--white" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=GreenRed+Hotel+Syariah+Jombang">Buka di Google Maps <i data-icon="arrow"></i></a>
+          </div>
+          <div class="location__map reveal">
+            <iframe title="Peta lokasi GreenRed Hotel" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=GreenRed%20Hotel%20Syariah%20Jombang&z=15&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Testimoni</span>
+          <h2 class="h2">Apa kata tamu kami</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="quote reveal"><div class="quote__stars">★★★★★</div><p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Kamar bersih, staf ramah, suasana tenang."</p><div class="quote__who"><span class="avatar">NS</span><div><strong>Lorem Ipsum</strong><span>Tamu keluarga</span></div></div></div>
+          <div class="quote reveal"><div class="quote__stars">★★★★★</div><p>"Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Sarapan di Omah Kebon juara!"</p><div class="quote__who"><span class="avatar">RA</span><div><strong>Dolor Sit</strong><span>Perjalanan bisnis</span></div></div></div>
+          <div class="quote reveal"><div class="quote__stars">★★★★☆</div><p>"Ut enim ad minim veniam, quis nostrud exercitation. Ruang meeting lengkap dan nyaman."</p><div class="quote__who"><span class="avatar">BH</span><div><strong>Amet Consectetur</strong><span>Event organizer</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="h2">Siap menginap di GreenRed Hotel?</h2>
+          <p>Pesan langsung via WhatsApp untuk harga terbaik. Lorem ipsum dolor sit amet.</p>
+        </div>
+        <div class="btn-row">
+          <a href="reservasi.html" class="btn btn--white btn--lg">Pesan Sekarang</a>
+          <a href="promo.html" class="btn btn--ghost-light btn--lg">Lihat Promo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("layout:ready", () => {
+      // Default tanggal search bar
+      const inEl = document.getElementById("s-in"), outEl = document.getElementById("s-out");
+      inEl.min = isoDate(new Date());
+      inEl.value = isoDate(addDays(new Date(), 1));
+      outEl.value = isoDate(addDays(new Date(), 2));
+      inEl.addEventListener("change", () => { if (outEl.value <= inEl.value) outEl.value = isoDate(addDays(inEl.value, 1)); outEl.min = isoDate(addDays(inEl.value, 1)); });
+
+      // Tipe kamar di search bar dari data Kamar & Harga
+      document.getElementById("s-type").insertAdjacentHTML("beforeend", siteRooms().map((r) => `<option value="${r.type}">${r.name}</option>`).join(""));
+
+      // Preview 3 kamar — klik untuk lihat detail (foto, fasilitas, harga)
+      const rs = siteRooms();
+      document.getElementById("roomPreview").innerHTML = (rs.length > 3 ? rs.slice(1, 4) : rs).map((r) => `
+        <a class="card reveal" href="reservasi.html?type=${r.type}" data-room-detail="${r.id}">
+          <div class="card__media"><img src="${r.img}" alt="${r.name}" loading="lazy">${r.tag ? `<span class="badge badge--white">${r.tag}</span>` : ""}</div>
+          <div class="card__body">
+            <div class="card__title">${r.name}</div>
+            <div class="room-meta"><span><i data-icon="ruler"></i>${r.size} m²</span><span><i data-icon="users"></i>${r.guest} tamu</span><span><i data-icon="bed"></i>${r.bed}</span></div>
+            <div class="room-card__foot"><div class="price"><small>Mulai dari</small><strong>${rupiah(r.price)}</strong> <em>/ malam</em></div><span class="link-arrow">Lihat detail <i data-icon="arrow"></i></span></div>
+          </div>
+        </a>`).join("");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — GreenRed Hotel Syariah Jombang</title>
+  <link rel="icon" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="blog">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section section--tight" style="padding-top:48px">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:40px">
+          <span class="eyebrow">Blog &amp; Berita</span>
+          <h1 class="h1 mt-16">Cerita, tips, dan kabar terbaru</h1>
+          <p class="lead">Inspirasi perjalanan, wisata religi Jombang, kuliner, dan berita dari GreenRed Hotel.</p>
+        </div>
+
+        <!-- FEATURED -->
+        <a href="#" class="featured-post reveal">
+          <img src="assets/img/hotel-facade.jpg" alt="GreenRed Hotel Syariah Jombang" style="object-position:center 25%">
+          <div>
+            <div class="post-meta"><span class="badge">Berita Hotel</span><span>20 Des 2026</span><span class="dot"></span><span>5 menit baca</span></div>
+            <h2 class="h2">GreenRed Hotel Syariah, Wajah Baru Penginapan Ramah Keluarga di Jombang</h2>
+            <p class="lead mt-16">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <span class="link-arrow mt-24">Baca selengkapnya <i data-icon="arrow"></i></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container blog-layout">
+        <div>
+          <div class="chips" data-filter-group="blog" style="margin-bottom:32px">
+            <button class="chip is-active" data-filter="all">Semua</button>
+            <button class="chip" data-filter="wisata">Wisata</button>
+            <button class="chip" data-filter="kuliner">Kuliner</button>
+            <button class="chip" data-filter="tips">Tips</button>
+            <button class="chip" data-filter="berita">Berita Hotel</button>
+          </div>
+          <div class="grid grid-2" id="postGrid"></div>
+          <nav class="pagination" aria-label="Halaman"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#">3</a><a href="#" aria-label="Berikutnya">›</a></nav>
+        </div>
+
+        <aside>
+          <div class="sidebar-box">
+            <h4>Cari artikel</h4>
+            <div class="field-control" style="background:#fff;border-radius:14px;padding:0 14px;border:1.5px solid var(--line)"><i data-icon="search"></i><input placeholder="Ketik kata kunci..."></div>
+          </div>
+          <div class="sidebar-box">
+            <h4>Artikel populer</h4>
+            <div id="popular"></div>
+          </div>
+          <div class="sidebar-box" style="background:var(--green);color:#fff">
+            <h4>Newsletter</h4>
+            <p style="font-size:14px;opacity:.9">Dapatkan info promo &amp; artikel terbaru langsung ke email Anda.</p>
+            <input class="input mt-16" placeholder="Email Anda" style="border:0">
+            <button class="btn btn--white btn--block mt-8" onclick="toast('Terima kasih telah berlangganan!')">Berlangganan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const POSTS = [
+      ["wisata", "Wisata", "Menjelajah Makam Gus Dur & Tebuireng dalam Sehari", "photo-1585036156171-384164a8c675", "18 Des 2026"],
+      ["kuliner", "Kuliner", "5 Kuliner Khas Jombang yang Bikin Kangen", "photo-1504674900247-0877df9cc836", "15 Des 2026"],
+      ["tips", "Tips", "Tips Memilih Hotel Syariah untuk Liburan Keluarga", "photo-1631049307264-da0ec9d70304", "12 Des 2026"],
+      ["berita", "Berita Hotel", "GreenRed Hotel Raih Sertifikasi Lorem Ipsum 2026", "assets/img/hotel-facade-angle.jpg", "10 Des 2026"],
+      ["kuliner", "Kuliner", "Di Balik Dapur Omah Kebon: Resep Pecel Turun-temurun", "photo-1414235077428-338989a2e8c0", "5 Des 2026"],
+      ["tips", "Tips", "Checklist Menyiapkan Meeting Kantor di Luar Kota", "photo-1540575467063-178a50c2df87", "1 Des 2026"],
+    ];
+    // Aset lokal (assets/...) dipakai apa adanya, selain itu ID foto Unsplash
+    const imgUrl = (img, w) => img.startsWith("assets/") ? img : `https://images.unsplash.com/${img}?auto=format&fit=crop&w=${w}&q=70`;
+    document.addEventListener("layout:ready", () => {
+      document.getElementById("postGrid").innerHTML = POSTS.map(([cat, label, title, img, date]) => `
+        <a href="#" class="card post-card reveal" data-filter-item="blog" data-cat="${cat}">
+          <div class="card__media"><img src="${imgUrl(img, 800)}" alt="" loading="lazy"><span class="badge badge--white">${label}</span></div>
+          <div class="card__body">
+            <div class="post-meta"><span>${date}</span><span class="dot"></span><span>4 menit baca</span></div>
+            <div class="card__title">${title}</div>
+            <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+          </div>
+        </a>`).join("");
+      document.getElementById("popular").innerHTML = POSTS.slice(0, 4).map(([, , title, img, date]) => `
+        <a href="#" class="mini-post"><img src="${imgUrl(img, 200)}" alt=""><div><h5>${title}</h5><span>${date}</span></div></a>`).join("");
+    });
+  </script>
+</body>
+</html>
